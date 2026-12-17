@@ -12,7 +12,7 @@ import { BOARD_FONTS } from "../../scene/Buildings";
 
 /**
  * Experience Tower: one small themed room per role, in the order of
- * data/experiences.ts (Cohere at the top down to AIESEC). The only real
+ * data/experiences.ts (Google at the top down to AIESEC). The only real
  * logos are the small brass plaques by the elevator (from /public/logos/).
  */
 

@@ -22,7 +22,7 @@ export type FloorMeta = {
 
 export type TowerId = Exclude<BuildingId, "home">;
 
-/* ── Experience Tower: one room per role, Cohere on top down to AIESEC ── */
+/* ── Experience Tower: one room per role, Google on top down to AIESEC ── */
 const EXP_MOOD: Record<string, string> = {
   cohere: "#3B3F8F",
   google: "#2F6FDB",

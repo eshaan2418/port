@@ -10,10 +10,6 @@ CS @ York University
 
 Newest first.
 
-### Member of Technical Staff @ Cohere · Internship (Jun 2026 – Present)
-
-north models. ( incoming winter'27 )
-
 ### Engineering @ Google · Internship (May 2027 – Aug 2027)
 
 gke inference (incoming summer'27)
@@ -22,7 +18,11 @@ gke inference (incoming summer'27)
 
 tensor neural networks & algorithms
 
-### Engineering @ Wealthsimple · Internship (Sep 2026 – Present)
+### Member of Technical Staff @ Cohere · Internship (Jan 2027 – Apr 2027)
+
+north models. ( incoming winter'27 )
+
+### Engineering @ Wealthsimple · Internship (Sep 2026 – Dec 2026)
 
 financial markets.
 

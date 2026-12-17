@@ -33,15 +33,6 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    id: "cohere",
-    role: "Member of Technical Staff",
-    company: "Cohere · Internship",
-    org: "Cohere",
-    dates: "Jun 2026 – Present",
-    line: "north models. ( incoming winter'27 )",
-    logo: "/logos/cohere.png",
-  },
-  {
     id: "google",
     role: "Engineering",
     company: "Google · Internship",
@@ -61,11 +52,20 @@ export const experiences: Experience[] = [
     logo: "/logos/mit-csail.jpeg",
   },
   {
+    id: "cohere",
+    role: "Member of Technical Staff",
+    company: "Cohere · Internship",
+    org: "Cohere",
+    dates: "Jan 2027 – Apr 2027",
+    line: "north models. ( incoming winter'27 )",
+    logo: "/logos/cohere.png",
+  },
+  {
     id: "wealthsimple",
     role: "Engineering",
     company: "Wealthsimple · Internship",
     org: "Wealthsimple",
-    dates: "Sep 2026 – Present",
+    dates: "Sep 2026 – Dec 2026",
     line: "financial markets.",
     logo: "/logos/wealthsimple.jpeg",
   },
