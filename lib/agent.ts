@@ -29,7 +29,7 @@ export function agentData() {
     contact: { email: site.email, linkedin: site.linkedin, github: site.github },
     experience: experiences.map((e) => ({
       role: e.role,
-      company: e.company,
+      company: e.fullName ?? e.company,
       dates: e.dates,
       ...(e.line ? { line: e.line } : {}),
       ...(e.link ? { link: { label: e.link.label.replace(/\s*→\s*$/, ""), url: e.link.href } } : {}),

@@ -18,6 +18,9 @@ export type Experience = {
   company: string;
   /** company name alone (logos, alt text, "Role @ Company") */
   org: string;
+  /** the organisation's full name, where the short one is an abbreviation: used only for logo alt text and the
+   * agent view and its machine-readable files */
+  fullName?: string;
   dates: string;
   /** the one short line (none for AIESEC) */
   line?: string;
@@ -37,6 +40,25 @@ export const experiences: Experience[] = [
     dates: "Jun 2026 – Present",
     line: "north models. ( incoming winter'27 )",
     logo: "/logos/cohere.png",
+  },
+  {
+    id: "google",
+    role: "Engineering",
+    company: "Google · Internship",
+    org: "Google",
+    dates: "May 2027 – Aug 2027",
+    line: "gke inference (incoming summer'27)",
+    logo: "/logos/google.jpg",
+  },
+  {
+    id: "mit-csail",
+    role: "Researcher",
+    company: "MIT CSAIL",
+    org: "MIT CSAIL",
+    fullName: "MIT Computer Science and Artificial Intelligence Laboratory (CSAIL)",
+    dates: "Jan 2027 – Apr 2027",
+    line: "tensor neural networks & algorithms",
+    logo: "/logos/mit-csail.jpeg",
   },
   {
     id: "wealthsimple",

@@ -28,6 +28,8 @@ export const speech: SpeechLine[] = [
 
   // Experience Tower (said on arriving at each room; only what data/experiences.ts says)
   { id: "exp-cohere", text: "i'm a member of technical staff intern at cohere, on north models. incoming winter'27.", approved: false },
+  { id: "exp-google", text: "i'm interning at google on gke inference, starting summer'27.", approved: false },
+  { id: "exp-mit-csail", text: "i'm a researcher at mit csail, working on tensor neural networks & algorithms.", approved: false },
   { id: "exp-wealthsimple", text: "i'm an engineering intern at wealthsimple, working on financial markets.", approved: false },
   { id: "exp-shopify", text: "i was an engineering intern at shopify: sidekick, recommendations and search relevance. i received a return offer.", approved: false },
   { id: "exp-york-ta", text: "i was a teaching assistant for eecs 1021 at york university.", approved: false },

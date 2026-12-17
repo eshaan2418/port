@@ -715,9 +715,161 @@ function VexWorkshop({ active }: RoomProps) {
   );
 }
 
+/* ── google: a cloud infrastructure room, rows of server racks ──────────── */
+function GoogleRoom({ active }: RoomProps) {
+  const leds = useRef<THREE.InstancedMesh>(null);
+  const dash = useCanvasTexture(640, 400, (g, w, h) => {
+    g.fillStyle = "#0F1620";
+    g.fillRect(0, 0, w, h);
+    // an unlabelled cluster view: decoration only, no numbers or claims
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < 3; j++) {
+        g.fillStyle = (i + j) % 3 === 0 ? "#81D8D0" : "#2F6FDB";
+        g.beginPath();
+        g.roundRect(60 + i * 135, 70 + j * 100, 110, 70, 10);
+        g.fill();
+      }
+  });
+  const dm = useMemo(() => screenMat(dash), [dash]);
+  const ledMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#81D8D0", toneMapped: false }), []);
+  const racks = [-2.6, -1.7, -0.8];
+  const per = 2 * 10;
+  useFrame(({ clock }) => {
+    const im = leds.current;
+    if (!im) return;
+    const t = clock.elapsedTime;
+    const o = new THREE.Object3D();
+    const c = new THREE.Color();
+    for (let i = 0; i < racks.length * per; i++) {
+      const r = Math.floor(i / per);
+      const k = i % per;
+      const on = active ? Math.sin(t * (2.5 + (i % 5)) + i * 1.3) > 0.2 : (i * 5) % 3 === 0;
+      o.position.set(racks[r] - 0.12 + (k % 2) * 0.24, 0.3 + Math.floor(k / 2) * 0.17, -1.45 + 0.31);
+      o.updateMatrix();
+      im.setMatrixAt(i, o.matrix);
+      im.setColorAt(i, c.set(on ? (i % 6 === 0 ? "#F6C177" : "#81D8D0") : "#16303a"));
+    }
+    im.instanceMatrix.needsUpdate = true;
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  });
+  return (
+    <group>
+      <LogoPlaque at={PLAQUE_AT} src={logoOf("google")} />
+      <Rug at={[1.4, 0, 0.3]} w={2.6} d={1.8} color="#C9D8F2" />
+      {/* the racks: tall cabinets along the back, with blinking lights */}
+      {racks.map((x) => (
+        <group key={x}>
+          <Box at={[x, 1.0, -1.45]} size={[0.7, 2.0, 0.6]} color="#2B2F36" />
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((j) => (
+            <Box key={j} at={[x, 0.3 + j * 0.17, -1.14]} size={[0.6, 0.12, 0.02]} color="#3A4049" cast={false} />
+          ))}
+        </group>
+      ))}
+      <instancedMesh ref={leds} args={[undefined, ledMat, racks.length * per]}>
+        <boxGeometry args={[0.05, 0.03, 0.01]} />
+      </instancedMesh>
+      {/* a cable tray over the racks */}
+      <Box at={[-1.7, 2.15, -1.3]} size={[2.6, 0.06, 0.3]} color="#C7CBCF" cast={false} />
+      {/* an operator's desk */}
+      <Desk at={[2.1, 0, -1.2]} w={1.7} color="#F4F1EA" legs="#C7CBCF" />
+      <Monitor at={[2.1, 0.78, -1.38]} screen={dm} w={0.9} h={0.55} />
+      <Chair at={[2.1, 0, -0.55]} yaw={Math.PI} />
+      <Plant at={[3.2, 0, 1.4]} s={0.9} />
+    </group>
+  );
+}
+
+/* ── mit csail: a research lab, a chalkboard of tensor diagrams ──────────── */
+function MitCsail() {
+  const chalk = useCanvasTexture(800, 440, (g, w, h) => {
+    g.fillStyle = "#24392E";
+    g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(246,239,227,0.85)";
+    g.lineWidth = 3;
+    // a cube of a third-order tensor, drawn in perspective
+    const cube = (x: number, y: number, s: number) => {
+      const d = s * 0.45;
+      g.strokeRect(x, y, s, s);
+      g.beginPath();
+      for (const [ax, ay] of [[0, 0], [s, 0], [s, s], [0, s]]) {
+        g.moveTo(x + ax, y + ay);
+        g.lineTo(x + ax + d, y + ay - d);
+      }
+      g.moveTo(x + d, y - d);
+      g.lineTo(x + s + d, y - d);
+      g.lineTo(x + s + d, y + s - d);
+      g.stroke();
+      for (let i = 1; i < 3; i++) {
+        g.beginPath();
+        g.moveTo(x + (s * i) / 3, y);
+        g.lineTo(x + (s * i) / 3, y + s);
+        g.moveTo(x, y + (s * i) / 3);
+        g.lineTo(x + s, y + (s * i) / 3);
+        g.stroke();
+      }
+    };
+    cube(70, 150, 150);
+    // a small network of nodes and edges (a tensor-network sketch)
+    const nodes = [
+      [430, 140],
+      [560, 110],
+      [690, 160],
+      [500, 260],
+      [640, 290],
+    ];
+    g.beginPath();
+    for (const [a, b] of [[0, 1], [1, 2], [0, 3], [1, 3], [1, 4], [2, 4], [3, 4]]) {
+      g.moveTo(nodes[a][0], nodes[a][1]);
+      g.lineTo(nodes[b][0], nodes[b][1]);
+    }
+    g.stroke();
+    for (const [x, y] of nodes) {
+      g.beginPath();
+      g.arc(x, y, 18, 0, Math.PI * 2);
+      g.fillStyle = "#24392E";
+      g.fill();
+      g.stroke();
+    }
+    // open legs on the end nodes
+    g.beginPath();
+    for (const [x, y] of [nodes[0], nodes[2], nodes[4]]) {
+      g.moveTo(x, y + 18);
+      g.lineTo(x, y + 60);
+    }
+    g.stroke();
+  });
+  const cm = useMemo(() => screenMat(chalk), [chalk]);
+  return (
+    <group>
+      <LogoPlaque at={PLAQUE_AT} src={logoOf("mit-csail")} />
+      {/* the chalkboard on the back wall */}
+      <group position={[0.9, 1.65, BACK]}>
+        <Box at={[0, 0, -0.01]} size={[2.9, 1.66, 0.04]} color="#6B4F36" cast={false} />
+        <mesh position={[0, 0, 0.012]} material={cm}>
+          <planeGeometry args={[2.8, 1.55]} />
+        </mesh>
+        <Box at={[0, -0.82, 0.06]} size={[2.8, 0.04, 0.1]} color="#6B4F36" cast={false} />
+      </group>
+      {/* a reading desk with papers and a lamp */}
+      <Desk at={[-2.3, 0, 0.2]} w={1.5} color="#8A6446" />
+      {[0, 1, 2].map((i) => (
+        <Box key={i} at={[-2.55 + i * 0.25, 0.78, 0.15 + (i % 2) * 0.08]} size={[0.21, 0.01, 0.29]} color="#F6EFE3" rot={[0, i * 0.25 - 0.2, 0]} cast={false} />
+      ))}
+      <Cyl at={[-1.75, 0.95, 0.1]} r={0.03} h={0.35} color="#2B2A2E" />
+      <Cyl at={[-1.75, 1.15, 0.1]} r={0.06} r2={0.13} h={0.12} color="#F6C177" />
+      <Chair at={[-2.3, 0, 0.85]} yaw={Math.PI} />
+      {/* bookshelf */}
+      <Shelf at={[3.0, 0, -1.6]} w={1.3} h={2.0} />
+      <Plant at={[-3.1, 0, -1.4]} s={0.9} />
+    </group>
+  );
+}
+
 /** each room, by experience id */
 const ROOM_FOR: Record<string, { Room: (p: RoomProps) => React.JSX.Element; wall: string; floor: string; spot: [number, number, number] }> = {
   cohere: { Room: Cohere, wall: "#ECEAF6", floor: "#3A3A48", spot: [0.45, 0, 0.35] },
+  google: { Room: GoogleRoom, wall: "#E8EEF8", floor: "#5A606B", spot: [0.9, 0, 0.5] },
+  "mit-csail": { Room: MitCsail, wall: "#F1E8E4", floor: "#8A6446", spot: [0.4, 0, 0.6] },
   wealthsimple: { Room: Wealthsimple, wall: "#F4F1EA", floor: "#D9CFBF", spot: [0.5, 0, 0.3] },
   shopify: { Room: Shopify, wall: "#EEF4E6", floor: "#B98D62", spot: [-0.6, 0, 0.6] },
   "york-ta": { Room: YorkTa, wall: "#E9EDF5", floor: "#8A6446", spot: [2.3, 0, 0.2] },

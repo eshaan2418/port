@@ -14,6 +14,14 @@ Newest first.
 
 north models. ( incoming winter'27 )
 
+### Engineering @ Google · Internship (May 2027 – Aug 2027)
+
+gke inference (incoming summer'27)
+
+### Researcher @ MIT Computer Science and Artificial Intelligence Laboratory (CSAIL) (Jan 2027 – Apr 2027)
+
+tensor neural networks & algorithms
+
 ### Engineering @ Wealthsimple · Internship (Sep 2026 – Present)
 
 financial markets.

@@ -125,7 +125,7 @@ function FloorChip({ tower, i, current }: { tower: TowerId; i: number; current: 
     const f = EXPERIENCE_FLOORS[i];
     return (
       <>
-        <LogoMark src={f.logo!} alt={`${f.exp.org} logo`} size={18} />
+        <LogoMark src={f.logo!} alt={`${f.exp.fullName ?? f.exp.org} logo`} size={18} />
         <span className="min-w-0 leading-tight">
           <span className="block truncate text-[0.74rem] font-medium md:text-[0.8rem]">{f.label}</span>
           <span className={`hidden truncate text-[0.66rem] md:block ${muted}`}>{f.sub}</span>
@@ -188,7 +188,7 @@ function ExperiencePlaque({ i }: { i: number }) {
   return (
     <div className={`${card} px-4 py-3 md:p-5`}>
       <div className="flex items-center gap-3">
-        <LogoMark src={e.logo} alt={`${e.org} logo`} size={30} />
+        <LogoMark src={e.logo} alt={`${e.fullName ?? e.org} logo`} size={30} />
         <div className="min-w-0">
           <p className="font-display text-[1.25rem] leading-tight">{e.role}</p>
           <p className="text-[0.82rem] text-ink/80">{e.company}</p>

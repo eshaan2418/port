@@ -25,6 +25,8 @@ export type TowerId = Exclude<BuildingId, "home">;
 /* ── Experience Tower: one room per role, Cohere on top down to AIESEC ── */
 const EXP_MOOD: Record<string, string> = {
   cohere: "#3B3F8F",
+  google: "#2F6FDB",
+  "mit-csail": "#8C2F39",
   wealthsimple: "#D9D2C3",
   shopify: "#7FB069",
   "vector-institute": "#2A3B4F",
